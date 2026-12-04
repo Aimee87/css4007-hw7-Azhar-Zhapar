@@ -19,10 +19,17 @@ See Part B.docx for the complete paper calculations of Model-Based Learning, Mon
 
 ## Part C — Reproduce the calculations
 
-Link the fixed-history replay output in outputs/paper-replay/.
-
 | Method | State / action | Sweep / pass / update | Paper result | Program result | Difference | Explanation |
-| --- | --- | --- | --- | --- | --- | --- |
+|----------|----------|----------|----------|----------|----------|----------|
+| Model-Based | V1(A) | Sweep 1 | -0.333333 | -0.333333 | 0 | Match |
+| Model-Based | V2(A) | Sweep 2 | -0.333333 | -0.333333 | 0 | Match |
+| Monte Carlo | A | Pass 1 | -0.333333 | -0.333333 | 0 | Match |
+| TD(0) | A | Pass 2 | -0.14003 | -0.14003 | 2.775558e-17 | Floating-point precision |
+| TD(0) | B | Pass 2 | -0.0181 | -0.0181 | 3.469447e-18 | Floating-point precision |
+| Q-Learning | Q(A,hit) | Pass 2 | -0.13922 | -0.13922 | 0 | Match |
+| Q-Learning | Q(B,stick) | Pass 2 | -0.0181 | -0.0181 | 3.469447e-18 | Floating-point precision |
+
+No significant discrepancies were found. Program results matched the paper calculations. Small differences are caused by floating-point precision.
 
 ## Part D — Simulated games
 
