@@ -6,8 +6,17 @@ Microsoft Copilot was used for coding assistance and checking some formulas and 
 
 ## Setup and reproduction
 
-Record dependency versions, installation steps and exact commands for the
-paper replay, training and frozen-policy evaluation.
+Python 3.x
+
+Dependencies:
+- gymnasium 1.4.0
+- pandas
+- numpy
+- matplotlib
+
+Commands:
+- Run paper replay notebook/script for Part C.
+- Run Blackjack training notebook/script for Part D.
 
 ## Part A — Count states and actions
 
