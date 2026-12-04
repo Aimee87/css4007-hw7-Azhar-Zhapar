@@ -35,13 +35,27 @@ No significant discrepancies were found. Program results matched the paper calcu
 
 ### Fixed-policy value estimates
 
-Link the shared logs, checkpoint value tables and visit counts. Explain
-missing states and differences among model-based, Monte Carlo and TD estimates.
+Shared logs, checkpoint value tables and visit counts were saved for all three seeds (11, 22 and 33) after 100, 1,000 and 10,000 games.
+
+The number of observed states increased as more games were collected. After 10,000 games, all seeds reached approximately 280 observed states.
+
+Model-Based, Monte Carlo and TD(0) produced different estimates because they learn in different ways. Model-Based learning used estimated transition probabilities and rewards. Monte Carlo used complete returns from the end of each game. TD(0) updated values incrementally using bootstrapping from successor states.
+
+States that were never observed remained unestimated and were not filled using hidden game information.
 
 ### Q-learning and baseline evaluation
 
 | Training seed | Policy / epsilon | Evaluation seed | Wins | Losses | Draws | Cut-offs | Mean reward |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+|---------------|------------------|----------------|------|---------|-------|----------|-------------|
+| 11 | Baseline | 1011 | 2962 | 6462 | 576 | 0 | -0.3500 |
+| 22 | Baseline | 1022 | 2935 | 6481 | 584 | 0 | -0.3546 |
+| 33 | Baseline | 1033 | 2950 | 6496 | 554 | 0 | -0.3546 |
+| 11 | Q-Learning (ε=0.2) | 1011 | 4228 | 4882 | 890 | 0 | -0.0654 |
+| 22 | Q-Learning (ε=0.2) | 1022 | 4220 | 4919 | 861 | 0 | -0.0699 |
+| 33 | Q-Learning (ε=0.2) | 1033 | 4124 | 5025 | 851 | 0 | -0.0901 |
+| 11 | Q-Learning (ε=0) | 1011 | 4115 | 4847 | 1038 | 0 | -0.0732 |
+| 22 | Q-Learning (ε=0) | 1022 | 4105 | 4940 | 955 | 0 | -0.0835 |
+| 33 | Q-Learning (ε=0) | 1033 | 4211 | 4880 | 909 | 0 | -0.0669 |
 
 ### Plots and learned policies
 
