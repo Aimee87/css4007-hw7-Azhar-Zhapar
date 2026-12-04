@@ -2,7 +2,7 @@
 
 ## AI-use declaration
 
-Which tools did you use, and for what?
+Microsoft Copilot was used for coding assistance and checking some formulas and calculations.
 
 ## Setup and reproduction
 
@@ -11,13 +11,11 @@ paper replay, training and frozen-policy evaluation.
 
 ## Part A — Count states and actions
 
-Link your paper answers and comparison table for Blackjack, Durak, tic-tac-toe
-and Nim. Show formulas, assumptions, example legal actions and hidden information.
+See Part A.docx for paper answers and the comparison table.
 
 ## Part B — Paper calculations
 
-Link scans/photos of all four methods. Commit the original paper work before
-implementing learners. Keep originals alongside any corrections.
+See Part B.docx for the complete paper calculations of Model-Based Learning, Monte Carlo, TD(0), and Q-Learning.
 
 ## Part C — Reproduce the calculations
 
