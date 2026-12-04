@@ -59,10 +59,44 @@ States that were never observed remained unestimated and were not filled using h
 
 ### Plots and learned policies
 
-Link training curves, Q-tables, hit/stick policy tables and state-action counts.
-Separate usable-ace and no-usable-ace results.
+Training curve:
+- Q-Learning training reward plot (Seed 11, ε = 0.2).
+
+Q-tables:
+- Learned Q-values for ε = 0.2.
+- Learned Q-values for ε = 0.
+
+Hit/Stick policy tables:
+- policy_table_seed11_eps02.csv
+- policy_table_seed22_eps02.csv
+- policy_table_seed33_eps02.csv
+- policy_table_seed11_eps0.csv
+- policy_table_seed22_eps0.csv
+- policy_table_seed33_eps0.csv
+
+State-action visit counts:
+- visit_counts_seed11_eps02.csv
+- visit_counts_seed22_eps02.csv
+- visit_counts_seed33_eps02.csv
+- visit_counts_seed11_eps0.csv
+- visit_counts_seed22_eps0.csv
+- visit_counts_seed33_eps0.csv
+
+Usable ace and no usable ace:
+States with a usable ace and states without a usable ace were learned separately because the usable-ace flag is part of the state representation.
 
 ### Explain your results
 
-Address prediction versus control, terminal updates, usable aces, exploration,
-coverage, variation across seeds and whether the learned policy improved.
+Model-Based, Monte Carlo and TD(0) were used to estimate state values for the fixed policy. Q-Learning was used to learn the best actions.
+
+When a game ended, the future value was set to 0 because there were no more actions.
+
+The usable ace was important because it made some hands safer and could change the best decision.
+
+Exploration with ε = 0.2 allowed the agent to try different actions. With ε = 0, the agent used only its learned policy.
+
+As more games were played, more states were visited and the value estimates became more stable.
+
+The results were different for different seeds because Blackjack is random.
+
+Q-Learning performed much better than the baseline policy. The baseline mean reward was about -0.353, while Q-Learning achieved about -0.075. Therefore, the learned policy improved the results but was not perfect.
